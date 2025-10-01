@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NEQUI - Kakarott Burgers</title>
+  <link rel="icon" href="img/fondo2.ico" />
+
+  <style>
+    :root {
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --text:#e6eef4;
+      --orange:#ff6600;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background: linear-gradient(135deg, #ff6600, #000);
+      color: var(--text);
+    }
+
+    /* Header */
+    header {
+      background: #000;
+      color: var(--orange);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 15px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color .3s;
+    }
+    nav ul li a:hover { color: var(--orange); }
+
+    /* Card Pago */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 420px;
+      margin: 40px auto;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      color: #fff;
+    }
+    .card h2 {
+      margin-bottom: 15px;
+      color: var(--orange);
+    }
+    .qr-wrap {
+      background: rgba(255,255,255,0.05);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .qr-wrap img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .info {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    /* Botones */
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      border: 2px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all .2s ease;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #052025;
+      border-color: transparent;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.7);
+      z-index: 9999;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      padding: 10px;
+    }
+    .modal-content img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+      background: #000;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>🍔 Kakarott Burgers</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Card Pago -->
+  <div class="card">
+    <h2>Paga con Nequi</h2>
+    <div class="qr-wrap">
+      <img src="img/qr.jpeg" id="qrImage" alt="QR Nequi">
+    </div>
+    <p class="info">Escanea el código para pagar tu Hamburguesa favorita
+    solo en KAKAROTT BURGUERS.</p>
+   
+
+    <div class="actions">
+     
+     
+      
+      
+    </div>
+  </div>
+
+  <!-- Modal QR -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <img src="" id="modalImg" alt="QR Grande">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Kakarott Burgers - Todos los derechos reservados
+  </footer>
+
+  <script>
+    const phoneNumber = '+573147778218'; // Cambia aquí tu número real
+
+    const qrImg = document.getElementById('qrImage');
+    const phoneText = document.getElementById('phoneText');
+    const downloadLink = document.getElementById('downloadLink');
+    const copyBtn = document.getElementById('copyBtn');
+    const viewBtn = document.getElementById('viewBtn');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const paidBtn = document.getElementById('paidBtn');
+
+    // Mostrar número
+    phoneText.textContent = phoneNumber;
+
+    // Link descarga
+    function updateDownloadLink() {
+      downloadLink.href = qrImg.src || '#';
+    }
+    updateDownloadLink();
+
+    // Ver QR en grande
+    qrImg.addEventListener('click', () => {
+      modalImg.src = qrImg.src;
+      modal.classList.add('show');
+    });
+    viewBtn.addEventListener('click', () => {
+      modalImg.src = qrImg.src;
+      modal.classList.add('show');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+
+    // Copiar número
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(phoneNumber);
+        alert('Número copiado: ' + phoneNumber);
+      } catch (e) {
+        prompt('Copia manualmente este número:', phoneNumber);
+      }
+    });
+
+    // Confirmación de pago
+    paidBtn.addEventListener('click', () => {
+      const nombre = prompt('Ingresa tu nombre o referencia del pago:','');
+      if (confirm('¿Confirmar que el pago fue realizado?')) {
+        alert('✅ Gracias. Se registró la confirmación.\nReferencia: ' + (nombre || '—'));
+      } else {
+        alert('❌ Pago no confirmado.');
+      }
+    });
+  </script>
+</body>
+</html>
